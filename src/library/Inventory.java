@@ -85,6 +85,32 @@ public class Inventory {
         return Optional.ofNullable(books.get(isbn));
     }
 
+    public List<Book> search(SearchStrategy strategy, String query) {
+
+        if (strategy == null) {
+            throw new IllegalArgumentException(
+                "Search strategy cannot be null"
+            );
+        }
+
+        if (query == null || query.isBlank()) {
+            throw new IllegalArgumentException(
+                "Search query cannot be null or blank"
+            );
+        }
+
+        List<Book> results = new ArrayList<>();
+
+        for (Book book : books.values()) {
+
+            if (strategy.matches(book, query)) {
+                results.add(book);
+            }
+        }
+
+        return results;
+    }
+
     public Optional<BookCopy> findAvailableCopy(String isbn) {
 
         for (BookCopy copy : copies.values()) {
