@@ -23,18 +23,8 @@ public class Book {
         return title;
     }
 
-    public void setTitle(String title) {
-        requireText(title, "Title");
-        this.title = title;
-    }
-
     public String getAuthor() {
         return author;
-    }
-
-    public void setAuthor(String author) {
-        requireText(author, "Author");
-        this.author = author;
     }
 
     public String getIsbn() {
@@ -43,10 +33,6 @@ public class Book {
 
     public int getYear() {
         return year;
-    }
-
-    public void setYear(int year) {
-        this.year = year;
     }
 
     public void updateDetails(String title, String author, int year) {
