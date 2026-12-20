@@ -81,6 +81,10 @@ public class Inventory {
         books.remove(isbn);
     }
 
+    public Optional<Book> findBook(String isbn) {
+        return Optional.ofNullable(books.get(isbn));
+    }
+
     public Optional<BookCopy> findAvailableCopy(String isbn) {
 
         for (BookCopy copy : copies.values()) {

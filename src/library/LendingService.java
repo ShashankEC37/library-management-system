@@ -29,6 +29,10 @@ public class LendingService {
                 "Patron does not exist"
             ));
 
+        if (inventory.findBook(isbn).isEmpty()) {
+            throw new IllegalArgumentException("Book does not exist");
+        }
+
         BookCopy copy = inventory.findAvailableCopy(isbn)
             .orElseThrow(() -> new IllegalStateException(
                 "No available copy of this book"
