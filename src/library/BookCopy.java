@@ -7,6 +7,11 @@ public class BookCopy {
     private boolean isAvailable;
 
     public BookCopy(int id, Book book) {
+
+        if (book == null) {
+            throw new IllegalArgumentException("Book cannot be null");
+        }
+
         this.id = id;
         this.book = book;
         this.isAvailable = true;
