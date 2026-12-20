@@ -50,6 +50,8 @@ public class PatronRegistry {
         patron.setName(name);
         patron.setEmail(email);
         patron.setPhoneNumber(phoneNumber);
+
+        LOGGER.info("Patron updated: patron " + id);
     }
 
     public Optional<Patron> findPatron(int id) {

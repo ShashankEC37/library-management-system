@@ -43,6 +43,8 @@ public class Inventory {
         BookCopy copy = new BookCopy(nextCopyId++, book);
         copies.put(copy.getId(), copy);
 
+        LOGGER.info("Copy added: copy " + copy.getId() + ", ISBN " + isbn);
+
         return copy;
     }
 
@@ -55,6 +57,8 @@ public class Inventory {
         }
 
         book.updateDetails(title, author, year);
+
+        LOGGER.info("Book updated: ISBN " + isbn);
     }
 
     public void removeBook(String isbn) {
