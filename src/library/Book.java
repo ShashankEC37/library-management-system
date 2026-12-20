@@ -9,9 +9,9 @@ public class Book {
 
     public Book(String title, String author, String isbn, int year) {
 
-        if (isbn == null || isbn.isBlank()) {
-            throw new IllegalArgumentException("ISBN cannot be null or blank");
-        }
+        requireText(isbn, "ISBN");
+        requireText(title, "Title");
+        requireText(author, "Author");
 
         this.title = title;
         this.author = author;
@@ -24,6 +24,7 @@ public class Book {
     }
 
     public void setTitle(String title) {
+        requireText(title, "Title");
         this.title = title;
     }
 
@@ -32,6 +33,7 @@ public class Book {
     }
 
     public void setAuthor(String author) {
+        requireText(author, "Author");
         this.author = author;
     }
 
@@ -45,5 +47,25 @@ public class Book {
 
     public void setYear(int year) {
         this.year = year;
+    }
+
+    public void updateDetails(String title, String author, int year) {
+
+        // Validate everything first, so a bad author can't leave a new title.
+        requireText(title, "Title");
+        requireText(author, "Author");
+
+        this.title = title;
+        this.author = author;
+        this.year = year;
+    }
+
+    private static void requireText(String value, String fieldName) {
+
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException(
+                fieldName + " cannot be null or blank"
+            );
+        }
     }
 }

@@ -48,9 +48,7 @@ public class Inventory {
             throw new IllegalArgumentException("Book does not exist");
         }
 
-        book.setTitle(title);
-        book.setAuthor(author);
-        book.setYear(year);
+        book.updateDetails(title, author, year);
     }
 
     public void removeBook(String isbn) {
