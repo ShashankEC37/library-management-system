@@ -2,8 +2,12 @@ package library;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.logging.Logger;
 
 public class LendingService {
+
+    private static final Logger LOGGER =
+        Logger.getLogger(LendingService.class.getName());
 
     private final Inventory inventory;
     private final PatronRegistry patronRegistry;
@@ -34,15 +38,27 @@ public class LendingService {
         }
 
         BookCopy copy = inventory.findAvailableCopy(isbn)
-            .orElseThrow(() -> new IllegalStateException(
-                "No available copy of this book"
-            ));
+            .orElseThrow(() -> {
+                LOGGER.warning(
+                    "Checkout rejected, no free copy: ISBN " + isbn
+                    + ", patron " + patronId
+                );
+
+                return new IllegalStateException(
+                    "No available copy of this book"
+                );
+            });
 
         BorrowRecord record = new BorrowRecord(copy, patron);
 
         // Phase 2: Update the copy and the log.
         copy.borrow();
         borrowingRecords.add(record);
+
+        LOGGER.info(
+            "Checkout: copy " + copy.getId() + ", ISBN " + isbn
+            + ", patron " + patronId
+        );
 
         return record;
     }
@@ -55,6 +71,11 @@ public class LendingService {
         // closed. closeBorrowing() cannot: the record is known to be open.
         record.getBookCopy().returnBook();
         record.closeBorrowing();
+
+        LOGGER.info(
+            "Return: copy " + copyId
+            + ", patron " + record.getPatron().getId()
+        );
     }
 
     public List<BorrowRecord> getHistory(int patronId) {

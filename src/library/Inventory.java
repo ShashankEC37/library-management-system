@@ -5,8 +5,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Optional;
+import java.util.logging.Logger;
 
 public class Inventory {
+
+    private static final Logger LOGGER =
+        Logger.getLogger(Inventory.class.getName());
 
     private final Map<String, Book> books = new HashMap<>();
     private final Map<Integer, BookCopy> copies = new HashMap<>();
@@ -24,6 +28,8 @@ public class Inventory {
         }
 
         books.put(book.getIsbn(), book);
+
+        LOGGER.info("Book added: ISBN " + book.getIsbn());
     }
 
     public BookCopy addCopy(String isbn) {
@@ -65,6 +71,11 @@ public class Inventory {
             if (copy.getBook().getIsbn().equals(isbn)
                     && !copy.isAvailable()) {
 
+                LOGGER.warning(
+                    "Removal rejected, copy on loan: ISBN " + isbn
+                    + ", copy " + copy.getId()
+                );
+
                 throw new IllegalStateException(
                     "Cannot remove book while copies are borrowed"
                 );
@@ -77,6 +88,8 @@ public class Inventory {
         );
 
         books.remove(isbn);
+
+        LOGGER.info("Book removed: ISBN " + isbn);
     }
 
     public Optional<Book> findBook(String isbn) {

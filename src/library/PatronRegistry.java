@@ -5,8 +5,12 @@ import java.util.HashMap;
 import java.util.Optional;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.logging.Logger;
 
 public class PatronRegistry {
+
+    private static final Logger LOGGER =
+        Logger.getLogger(PatronRegistry.class.getName());
 
     private final Map<Integer, Patron> patrons = new HashMap<>();
 
@@ -25,6 +29,8 @@ public class PatronRegistry {
         );
 
         patrons.put(patron.getId(), patron);
+
+        LOGGER.info("Patron registered: patron " + patron.getId());
 
         return patron;
     }
