@@ -76,5 +76,63 @@ public class Main {
             "Copies remaining after successful removal: "
             + copiesAfterSuccessfulRemoval
         );
+
+        // Lending demo: one copy of one book, shared by two patrons.
+        PatronRegistry patronRegistry = new PatronRegistry();
+        LendingService lendingService =
+            new LendingService(inventory, patronRegistry);
+
+        Patron alice = patronRegistry.registerPatron(
+            "Alice", "alice@example.com", "555-0001"
+        );
+        Patron bob = patronRegistry.registerPatron(
+            "Bob", "bob@example.com", "555-0002"
+        );
+
+        inventory.addBook(
+            new Book("The Hobbit", "J.R.R. Tolkien", "333", 1937)
+        );
+        inventory.addCopy("333");
+
+        // Test 4: Checkout should work.
+        BorrowRecord loan = lendingService.checkout("333", alice.getId());
+
+        System.out.println(
+            "Test 4 passed: " + loan.getPatron().getName()
+            + " borrowed " + loan.getBookCopy().getBook().getTitle()
+        );
+
+        // Test 5: Checkout should fail, because the only copy is on loan.
+        try {
+
+            lendingService.checkout("333", bob.getId());
+
+            System.out.println(
+                "Test 5 FAILED: A borrowed copy was checked out again"
+            );
+
+        } catch (IllegalStateException e) {
+
+            System.out.println("Test 5 passed: " + e.getMessage());
+        }
+
+        System.out.println(
+            "Bob's records after failed checkout: "
+            + lendingService.getHistory(bob.getId()).size()
+        );
+
+        // Test 6: Return should close the record and free the copy.
+        lendingService.returnCopy(loan.getBookCopy().getId());
+
+        if (loan.isReturned() && loan.getBookCopy().isAvailable()) {
+            System.out.println("Test 6 passed: Copy returned");
+        } else {
+            System.out.println("Test 6 FAILED: Return was incomplete");
+        }
+
+        System.out.println(
+            "Alice's records after return: "
+            + lendingService.getHistory(alice.getId()).size()
+        );
     }
 }
