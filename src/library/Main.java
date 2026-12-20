@@ -137,23 +137,51 @@ public class Main {
             + lendingService.getHistory(alice.getId()).size()
         );
 
-        // Search demo: the same method, with a different strategy each time.
-        inventory.addBook(cleanCode);
-        inventory.addBook(dune);
+        // Library demo: one object in front of the other three classes.
+        Library library = new Library();
 
-        printSearch(inventory, "Title", new TitleSearch(), "clean");
-        printSearch(inventory, "Author", new AuthorSearch(), "TOLKIEN");
-        printSearch(inventory, "ISBN", new IsbnSearch(), "222");
-        printSearch(inventory, "Title", new TitleSearch(), "cooking");
+        library.addBook(cleanCode);
+        library.addBook(dune);
+
+        // The same search method, with a different strategy each time.
+        printSearch(library, "Title", new TitleSearch(), "clean");
+        printSearch(library, "Author", new AuthorSearch(), "HERBERT");
+        printSearch(library, "ISBN", new IsbnSearch(), "222");
+        printSearch(library, "Title", new TitleSearch(), "cooking");
+
+        // Lending through the facade.
+        Patron carol = library.registerPatron(
+            "Carol", "carol@example.com", "555-0003"
+        );
+        library.addCopy("222");
+
+        BorrowRecord duneLoan = library.checkout("222", carol.getId());
+
+        System.out.println(
+            "Copies on loan after checkout: "
+            + library.getBorrowedCopies().size()
+        );
+
+        library.returnCopy(duneLoan.getBookCopy().getId());
+
+        System.out.println(
+            "Copies on loan after return: "
+            + library.getBorrowedCopies().size()
+        );
+
+        System.out.println(
+            "Carol's records: "
+            + library.getHistory(carol.getId()).size()
+        );
     }
 
     private static void printSearch(
-            Inventory inventory,
+            Library library,
             String label,
             SearchStrategy strategy,
             String query) {
 
-        List<Book> results = inventory.search(strategy, query);
+        List<Book> results = library.search(strategy, query);
 
         System.out.println(
             label + " search for \"" + query + "\": "
