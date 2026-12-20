@@ -1,5 +1,7 @@
 package library;
 
+import java.util.List;
+
 public class Main {
 
     public static void main(String[] args) {
@@ -134,5 +136,34 @@ public class Main {
             "Alice's records after return: "
             + lendingService.getHistory(alice.getId()).size()
         );
+
+        // Search demo: the same method, with a different strategy each time.
+        inventory.addBook(cleanCode);
+        inventory.addBook(dune);
+
+        printSearch(inventory, "Title", new TitleSearch(), "clean");
+        printSearch(inventory, "Author", new AuthorSearch(), "TOLKIEN");
+        printSearch(inventory, "ISBN", new IsbnSearch(), "222");
+        printSearch(inventory, "Title", new TitleSearch(), "cooking");
+    }
+
+    private static void printSearch(
+            Inventory inventory,
+            String label,
+            SearchStrategy strategy,
+            String query) {
+
+        List<Book> results = inventory.search(strategy, query);
+
+        System.out.println(
+            label + " search for \"" + query + "\": "
+            + results.size() + " found"
+        );
+
+        for (Book book : results) {
+            System.out.println(
+                "  " + book.getTitle() + " by " + book.getAuthor()
+            );
+        }
     }
 }
